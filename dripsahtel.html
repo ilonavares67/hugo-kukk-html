@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIPSAHTEL - Designer Riided Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: #000;
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            letter-spacing: 3px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 0.7;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff0000;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        nav {
+            background: #1a1a1a;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: #ff0000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #999;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-price {
+            color: #ff0000;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .color-option:hover {
+            border-color: #1a1a1a;
+        }
+
+        .color-option.selected {
+            border-color: #ff0000;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .size-option {
+            padding: 0.5rem 1rem;
+            border: 1px solid #1a1a1a;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+            font-weight: bold;
+        }
+
+        .size-option:hover {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .size-option.selected {
+            background: #ff0000;
+            color: white;
+            border-color: #ff0000;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #cc0000;
+        }
+
+        .add-to-cart:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        /* Shopping Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -4px 0 12px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.open {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            background: #1a1a1a;
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h2 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cart-item {
+            background: #f5f5f5;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .cart-item-details {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            color: #ff0000;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff0000;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-total {
+            padding: 1.5rem;
+            border-top: 2px solid #1a1a1a;
+            background: #f5f5f5;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .total-amount {
+            font-size: 1.3rem;
+            color: #ff0000;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #cc0000;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 998;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+            }
+
+            nav a {
+                margin: 0 0.5rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>DRIPSAHTEL</h1>
+            <div class="social-links">
+                <a href="https://instagram.com" target="_blank">📷 INSTAGRAM</a>
+                <a href="https://tiktok.com" target="_blank">🎵 TIKTOK</a>
+                <div class="cart-icon" id="cart-icon">
+                    🛒
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#essentials">ESSENTIALS</a>
+        <a href="#hoodies">HOODIES</a>
+        <a href="#tracksuits">TRACKSUITS</a>
+        <a href="#runners">RUNNERS</a>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h2>DESIGNER WEAR ONLINE</h2>
+            <p>Premium streetwear straight to your inbox</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Essentials Section -->
+        <section id="essentials">
+            <h2 style="font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px; margin: 2rem 0 1.5rem; border-bottom: 2px solid #ff0000; padding-bottom: 0.5rem;">Essentials Pants</h2>
+            <div class="products-grid">
+                <!-- Gray Essentials Pants -->
+                <div class="product-card">
+                    <div class="product-image">👖</div>
+                    <div class="product-info">
+                        <div class="product-name">Essentials Pants</div>
+                        <div class="product-price">89€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #888888;" data-color="Hall" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">XS</div>
+                            <div class="size-option" onclick="selectSize(this)">S</div>
+                            <div class="size-option selected" onclick="selectSize(this)">M</div>
+                            <div class="size-option" onclick="selectSize(this)">L</div>
+                            <div class="size-option" onclick="selectSize(this)">XL</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Essentials Pants - Hall', 89, '👖')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Black Essentials Pants -->
+                <div class="product-card">
+                    <div class="product-image">👖</div>
+                    <div class="product-info">
+                        <div class="product-name">Essentials Pants</div>
+                        <div class="product-price">89€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #000000;" data-color="Must" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">XS</div>
+                            <div class="size-option" onclick="selectSize(this)">S</div>
+                            <div class="size-option selected" onclick="selectSize(this)">M</div>
+                            <div class="size-option" onclick="selectSize(this)">L</div>
+                            <div class="size-option" onclick="selectSize(this)">XL</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Essentials Pants - Must', 89, '👖')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Shorts -->
+                <div class="product-card">
+                    <div class="product-image">🩳</div>
+                    <div class="product-info">
+                        <div class="product-name">Essentials Shorts</div>
+                        <div class="product-price">49€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #000000;" data-color="Must" onclick="selectColor(this)"></div>
+                            <div class="color-option" style="background: #888888;" data-color="Hall" onclick="selectColor(this)"></div>
+                            <div class="color-option" style="background: #FFFFFF; border: 1px solid #ccc;" data-color="Valge" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">XS</div>
+                            <div class="size-option" onclick="selectSize(this)">S</div>
+                            <div class="size-option selected" onclick="selectSize(this)">M</div>
+                            <div class="size-option" onclick="selectSize(this)">L</div>
+                            <div class="size-option" onclick="selectSize(this)">XL</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Essentials Shorts', 49, '🩳')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Hoodie -->
+                <div class="product-card">
+                    <div class="product-image">🧥</div>
+                    <div class="product-info">
+                        <div class="product-name">Essentials Hoodie</div>
+                        <div class="product-price">79€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #000000;" data-color="Must" onclick="selectColor(this)"></div>
+                            <div class="color-option" style="background: #888888;" data-color="Hall" onclick="selectColor(this)"></div>
+                            <div class="color-option" style="background: #FFFFFF; border: 1px solid #ccc;" data-color="Valge" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">XS</div>
+                            <div class="size-option" onclick="selectSize(this)">S</div>
+                            <div class="size-option selected" onclick="selectSize(this)">M</div>
+                            <div class="size-option" onclick="selectSize(this)">L</div>
+                            <div class="size-option" onclick="selectSize(this)">XL</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Essentials Hoodie', 79, '🧥')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hoodies Section -->
+        <section id="hoodies">
+            <h2 style="font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px; margin: 2rem 0 1.5rem; border-bottom: 2px solid #ff0000; padding-bottom: 0.5rem;">Spider Hoodies</h2>
+            <div class="products-grid">
+                <!-- Spider Hoodie Red -->
+                <div class="product-card">
+                    <div class="product-image">🕸️</div>
+                    <div class="product-info">
+                        <div class="product-name">Spider Hoodie</div>
+                        <div class="product-price">129€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #FF0000;" data-color="Punane" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">XS</div>
+                            <div class="size-option" onclick="selectSize(this)">S</div>
+                            <div class="size-option selected" onclick="selectSize(this)">M</div>
+                            <div class="size-option" onclick="selectSize(this)">L</div>
+                            <div class="size-option" onclick="selectSize(this)">XL</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Spider Hoodie - Punane', 129, '🕸️')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Spider Hoodie Black -->
+                <div class="product-card">
+                    <div class="product-image">🕸️</div>
+                    <div class="product-info">
+                        <div class="product-name">Spider Hoodie</div>
+                        <div class="product-price">129€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #000000;" data-color="Must" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">XS</div>
+                            <div class="size-option" onclick="selectSize(this)">S</div>
+                            <div class="size-option selected" onclick="selectSize(this)">M</div>
+                            <div class="size-option" onclick="selectSize(this)">L</div>
+                            <div class="size-option" onclick="selectSize(this)">XL</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Spider Hoodie - Must', 129, '🕸️')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Spider Hoodie Gray -->
+                <div class="product-card">
+                    <div class="product-image">🕸️</div>
+                    <div class="product-info">
+                        <div class="product-name">Spider Hoodie</div>
+                        <div class="product-price">129€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #888888;" data-color="Hall" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">XS</div>
+                            <div class="size-option" onclick="selectSize(this)">S</div>
+                            <div class="size-option selected" onclick="selectSize(this)">M</div>
+                            <div class="size-option" onclick="selectSize(this)">L</div>
+                            <div class="size-option" onclick="selectSize(this)">XL</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Spider Hoodie - Hall', 129, '🕸️')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Balenciaga Track Shoes Section -->
+        <section id="tracksuits">
+            <h2 style="font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px; margin: 2rem 0 1.5rem; border-bottom: 2px solid #ff0000; padding-bottom: 0.5rem;">Balenciaga Track Shoes</h2>
+            <div class="products-grid">
+                <!-- Balenciaga Track Shoe 1 -->
+                <div class="product-card">
+                    <div class="product-image">👟</div>
+                    <div class="product-info">
+                        <div class="product-name">Balenciaga Track</div>
+                        <div class="product-price">349€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #000000;" data-color="Must" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">36</div>
+                            <div class="size-option" onclick="selectSize(this)">37</div>
+                            <div class="size-option selected" onclick="selectSize(this)">38</div>
+                            <div class="size-option" onclick="selectSize(this)">39</div>
+                            <div class="size-option" onclick="selectSize(this)">40</div>
+                            <div class="size-option" onclick="selectSize(this)">41</div>
+                            <div class="size-option" onclick="selectSize(this)">42</div>
+                            <div class="size-option" onclick="selectSize(this)">43</div>
+                            <div class="size-option" onclick="selectSize(this)">44</div>
+                            <div class="size-option" onclick="selectSize(this)">45</div>
+                            <div class="size-option" onclick="selectSize(this)">46</div>
+                            <div class="size-option" onclick="selectSize(this)">47</div>
+                            <div class="size-option" onclick="selectSize(this)">48</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Balenciaga Track - Must', 349, '👟')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Balenciaga Track Shoe 2 -->
+                <div class="product-card">
+                    <div class="product-image">👟</div>
+                    <div class="product-info">
+                        <div class="product-name">Balenciaga Track</div>
+                        <div class="product-price">349€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #FFFFFF; border: 1px solid #ccc;" data-color="Valge" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">36</div>
+                            <div class="size-option" onclick="selectSize(this)">37</div>
+                            <div class="size-option selected" onclick="selectSize(this)">38</div>
+                            <div class="size-option" onclick="selectSize(this)">39</div>
+                            <div class="size-option" onclick="selectSize(this)">40</div>
+                            <div class="size-option" onclick="selectSize(this)">41</div>
+                            <div class="size-option" onclick="selectSize(this)">42</div>
+                            <div class="size-option" onclick="selectSize(this)">43</div>
+                            <div class="size-option" onclick="selectSize(this)">44</div>
+                            <div class="size-option" onclick="selectSize(this)">45</div>
+                            <div class="size-option" onclick="selectSize(this)">46</div>
+                            <div class="size-option" onclick="selectSize(this)">47</div>
+                            <div class="size-option" onclick="selectSize(this)">48</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Balenciaga Track - Valge', 349, '👟')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Balenciaga Track Shoe 3 -->
+                <div class="product-card">
+                    <div class="product-image">👟</div>
+                    <div class="product-info">
+                        <div class="product-name">Balenciaga Track</div>
+                        <div class="product-price">349€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #FF0000;" data-color="Punane" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">36</div>
+                            <div class="size-option" onclick="selectSize(this)">37</div>
+                            <div class="size-option selected" onclick="selectSize(this)">38</div>
+                            <div class="size-option" onclick="selectSize(this)">39</div>
+                            <div class="size-option" onclick="selectSize(this)">40</div>
+                            <div class="size-option" onclick="selectSize(this)">41</div>
+                            <div class="size-option" onclick="selectSize(this)">42</div>
+                            <div class="size-option" onclick="selectSize(this)">43</div>
+                            <div class="size-option" onclick="selectSize(this)">44</div>
+                            <div class="size-option" onclick="selectSize(this)">45</div>
+                            <div class="size-option" onclick="selectSize(this)">46</div>
+                            <div class="size-option" onclick="selectSize(this)">47</div>
+                            <div class="size-option" onclick="selectSize(this)">48</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Balenciaga Track - Punane', 349, '👟')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Balenciaga Track Shoe 4 -->
+                <div class="product-card">
+                    <div class="product-image">👟</div>
+                    <div class="product-info">
+                        <div class="product-name">Balenciaga Track</div>
+                        <div class="product-price">349€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #888888;" data-color="Hall" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">36</div>
+                            <div class="size-option" onclick="selectSize(this)">37</div>
+                            <div class="size-option selected" onclick="selectSize(this)">38</div>
+                            <div class="size-option" onclick="selectSize(this)">39</div>
+                            <div class="size-option" onclick="selectSize(this)">40</div>
+                            <div class="size-option" onclick="selectSize(this)">41</div>
+                            <div class="size-option" onclick="selectSize(this)">42</div>
+                            <div class="size-option" onclick="selectSize(this)">43</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Balenciaga Track - Hall', 349, '👟')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Runners Section -->
+        <section id="runners">
+            <h2 style="font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px; margin: 2rem 0 1.5rem; border-bottom: 2px solid #ff0000; padding-bottom: 0.5rem;">Runners</h2>
+            <div class="products-grid">
+                <!-- Runner 1 -->
+                <div class="product-card">
+                    <div class="product-image">👟</div>
+                    <div class="product-info">
+                        <div class="product-name">Classic Runner</div>
+                        <div class="product-price">149€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #000000;" data-color="Must" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">36</div>
+                            <div class="size-option" onclick="selectSize(this)">37</div>
+                            <div class="size-option selected" onclick="selectSize(this)">38</div>
+                            <div class="size-option" onclick="selectSize(this)">39</div>
+                            <div class="size-option" onclick="selectSize(this)">40</div>
+                            <div class="size-option" onclick="selectSize(this)">41</div>
+                            <div class="size-option" onclick="selectSize(this)">42</div>
+                            <div class="size-option" onclick="selectSize(this)">43</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Classic Runner - Must', 149, '👟')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Runner 2 -->
+                <div class="product-card">
+                    <div class="product-image">👟</div>
+                    <div class="product-info">
+                        <div class="product-name">Retro Runner</div>
+                        <div class="product-price">159€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #FF0000;" data-color="Punane" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">36</div>
+                            <div class="size-option" onclick="selectSize(this)">37</div>
+                            <div class="size-option selected" onclick="selectSize(this)">38</div>
+                            <div class="size-option" onclick="selectSize(this)">39</div>
+                            <div class="size-option" onclick="selectSize(this)">40</div>
+                            <div class="size-option" onclick="selectSize(this)">41</div>
+                            <div class="size-option" onclick="selectSize(this)">42</div>
+                            <div class="size-option" onclick="selectSize(this)">43</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Retro Runner - Punane', 159, '👟')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Runner 3 -->
+                <div class="product-card">
+                    <div class="product-image">👟</div>
+                    <div class="product-info">
+                        <div class="product-name">Tech Runner</div>
+                        <div class="product-price">169€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #888888;" data-color="Hall" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">36</div>
+                            <div class="size-option" onclick="selectSize(this)">37</div>
+                            <div class="size-option selected" onclick="selectSize(this)">38</div>
+                            <div class="size-option" onclick="selectSize(this)">39</div>
+                            <div class="size-option" onclick="selectSize(this)">40</div>
+                            <div class="size-option" onclick="selectSize(this)">41</div>
+                            <div class="size-option" onclick="selectSize(this)">42</div>
+                            <div class="size-option" onclick="selectSize(this)">43</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Tech Runner - Hall', 169, '👟')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Runner 4 -->
+                <div class="product-card">
+                    <div class="product-image">👟</div>
+                    <div class="product-info">
+                        <div class="product-name">Urban Runner</div>
+                        <div class="product-price">159€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #FFFFFF; border: 1px solid #ccc;" data-color="Valge" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">36</div>
+                            <div class="size-option" onclick="selectSize(this)">37</div>
+                            <div class="size-option selected" onclick="selectSize(this)">38</div>
+                            <div class="size-option" onclick="selectSize(this)">39</div>
+                            <div class="size-option" onclick="selectSize(this)">40</div>
+                            <div class="size-option" onclick="selectSize(this)">41</div>
+                            <div class="size-option" onclick="selectSize(this)">42</div>
+                            <div class="size-option" onclick="selectSize(this)">43</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Urban Runner - Valge', 159, '👟')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+
+                <!-- Runner 5 -->
+                <div class="product-card">
+                    <div class="product-image">👟</div>
+                    <div class="product-info">
+                        <div class="product-name">Premium Runner</div>
+                        <div class="product-price">189€</div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">VÄRV:</div>
+                        <div class="color-options">
+                            <div class="color-option selected" style="background: #FFD700;" data-color="Kuldne" onclick="selectColor(this)"></div>
+                        </div>
+                        <div style="margin-bottom: 0.5rem; font-weight: bold; font-size: 0.85rem;">SUURUS:</div>
+                        <div class="size-options">
+                            <div class="size-option" onclick="selectSize(this)">36</div>
+                            <div class="size-option" onclick="selectSize(this)">37</div>
+                            <div class="size-option selected" onclick="selectSize(this)">38</div>
+                            <div class="size-option" onclick="selectSize(this)">39</div>
+                            <div class="size-option" onclick="selectSize(this)">40</div>
+                            <div class="size-option" onclick="selectSize(this)">41</div>
+                            <div class="size-option" onclick="selectSize(this)">42</div>
+                            <div class="size-option" onclick="selectSize(this)">43</div>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Premium Runner - Kuldne', 189, '👟')">LISA OSTUKORVI</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shopping Cart -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>OSTUKORV</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="empty-cart">Ostukorv on tühi</div>
+        </div>
+        <div class="cart-total">
+            <div class="total-row">
+                <span>KOKKU:</span>
+                <span class="total-amount" id="cart-total">0€</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">MAKSE</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+            document.getElementById('cart-overlay').classList.toggle('open');
+        }
+
+        document.getElementById('cart-overlay').addEventListener('click', toggleCart);
+        document.getElementById('cart-icon').addEventListener('click', toggleCart);
+
+        function selectColor(element) {
+            const container = element.parentElement;
+            container.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function selectSize(element) {
+            const container = element.parentElement;
+            container.querySelectorAll('.size-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function addToCart(name, price, emoji) {
+            const item = {
+                id: Date.now(),
+                name: name,
+                price: price,
+                emoji: emoji,
+                quantity: 1
+            };
+
+            // Check if item already exists
+            const existingItem = cart.find(i => i.name === name);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push(item);
+            }
+
+            updateCart();
+            showNotification('Lisatud ostukorvi! ✓');
+        }
+
+        function removeFromCart(id) {
+            const index = cart.findIndex(item => item.id === id);
+            if (index > -1) {
+                cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Ostukorv on tühi</div>';
+                cartTotal.textContent = '0€';
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.emoji} ${item.name}</div>
+                        <div class="cart-item-details">Kogus: ${item.quantity}</div>
+                        <div class="cart-item-price">${(item.price * item.quantity).toFixed(2)}€</div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${item.id})">✕</button>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = total.toFixed(2) + '€';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Ostukorv on tühi!');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Tänud ostlemise eest! Kokku: ${total.toFixed(2)}€\n\nSaada DM meile Instagramis või TikTokis maksebüürinud!`);
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #ff0000;
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 4px;
+                z-index: 2000;
+                font-weight: bold;
+                animation: slideIn 0.3s ease-out;
+            `;
+            notif.textContent = message;
+            document.body.appendChild(notif);
+
+            setTimeout(() => {
+                notif.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notif.remove(), 300);
+            }, 2000);
+        }
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes slideIn {
+                from { transform: translateX(400px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(400px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

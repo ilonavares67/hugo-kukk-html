@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hugo Kukke - Privaat Koolitused</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fff5f9 0%, #ffe0f0 100%);
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(255, 20, 147, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        nav {
+            background-color: #ff69b4;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin: 3rem 0;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.1);
+        }
+
+        section h2 {
+            color: #ff1493;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #ff69b4;
+            padding-bottom: 0.5rem;
+        }
+
+        section h3 {
+            color: #ff69b4;
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #fff5f9 0%, #ffe0f0 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 5px solid #ff1493;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.2);
+        }
+
+        .service-card h3 {
+            color: #ff1493;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .price {
+            color: #ff1493;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .about-content {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .about-content p {
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            max-width: 500px;
+        }
+
+        .contact-form label {
+            margin-top: 1rem;
+            font-weight: 500;
+            color: #ff1493;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 0.8rem;
+            margin-top: 0.5rem;
+            border: 2px solid #ff69b4;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #ff1493;
+            box-shadow: 0 0 10px rgba(255, 20, 147, 0.2);
+        }
+
+        .contact-info {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #fff5f9 0%, #ffe0f0 100%);
+            border-radius: 8px;
+        }
+
+        .contact-info p {
+            margin: 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .contact-info strong {
+            color: #ff1493;
+        }
+
+        footer {
+            background: #ff69b4;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        .highlight {
+            background: #ffe0f0;
+            padding: 0 0.3rem;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        .roulette-wheel {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            border: 8px solid #ff1493;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                #ff1493 0deg 10deg,
+                #ff69b4 10deg 20deg,
+                #ff1493 20deg 30deg,
+                #ff69b4 30deg 40deg,
+                #ff1493 40deg 50deg,
+                #ff69b4 50deg 60deg,
+                #ff1493 60deg 70deg,
+                #ff69b4 70deg 80deg,
+                #ff1493 80deg 90deg,
+                #ff69b4 90deg 100deg,
+                #ff1493 100deg 110deg,
+                #ff69b4 110deg 120deg,
+                #ff1493 120deg 130deg,
+                #ff69b4 130deg 140deg,
+                #ff1493 140deg 150deg,
+                #ff69b4 150deg 160deg,
+                #ff1493 160deg 170deg,
+                #ff69b4 170deg 180deg,
+                #ff1493 180deg 190deg,
+                #ff69b4 190deg 200deg,
+                #ff1493 200deg 210deg,
+                #ff69b4 210deg 220deg,
+                #ff1493 220deg 230deg,
+                #ff69b4 230deg 240deg,
+                #ff1493 240deg 250deg,
+                #ff69b4 250deg 260deg,
+                #ff1493 260deg 270deg,
+                #ff69b4 270deg 280deg,
+                #ff1493 280deg 290deg,
+                #ff69b4 290deg 300deg,
+                #ff1493 300deg 310deg,
+                #ff69b4 310deg 320deg,
+                #ff1493 320deg 330deg,
+                #ff69b4 330deg 340deg,
+                #ff1493 340deg 350deg,
+                #ff69b4 350deg 360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4), inset 0 0 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.1s ease-out;
+        }
+
+        .roulette-wheel.spinning {
+            animation: spin 4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(1800deg);
+            }
+        }
+
+        .roulette-center {
+            width: 60px;
+            height: 60px;
+            background: #ff1493;
+            border-radius: 50%;
+            border: 4px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .pointer {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 20px solid #ff1493;
+            z-index: 20;
+            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav a {
+                margin: 0 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .roulette-wheel {
+                width: 250px;
+                height: 250px;
+            }
+
+            .roulette-center {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌸 Hugo Kukke</h1>
+        <p>Privaat Koolitused & Erinevad Teenused</p>
+    </header>
+
+    <nav>
+        <a href="#about">Meist</a>
+        <a href="#services">Teenused</a>
+        <a href="#roulette">Ruletti Laud</a>
+        <a href="#games">Mängud</a>
+        <a href="#contact">Kontakt</a>
+    </nav>
+
+    <div class="container">
+        <!-- Avaleht / About -->
+        <section id="about">
+            <h2>Tere tulemast!</h2>
+            <div class="about-content">
+                <p>
+                    Olen <span class="highlight">Hugo Kukke</span> ja pakkun spetsiaalseid <span class="highlight">privaat koolitusi</span> 
+                    ning erinevaid teenustepaketid, mis on kohandatud täpselt Teie vajadustele.
+                </p>
+                <p>
+                    Minu eesmärk on anda kõrgetasemelist juhendamist ja tugipersonaalse lähenemise kaudu. 
+                    Iga klient saab individuaalse tähelepanu ja programmi, mis vastab tema eesmärkidele.
+                </p>
+                <p>
+                    Kas otsite <span class="highlight">fitness juhendamist</span>, <span class="highlight">isikolikku arengu koolitust</span> 
+                    või <span class="highlight">erijuhendamist</span> mingis valdkonnas - me leiame koos teie jaoks sobiva lahenduse!
+                </p>
+            </div>
+        </section>
+
+        <!-- Teenused -->
+        <section id="services">
+            <h2>Meie Teenused</h2>
+            <p>Valitud paketid, mis aitavad teil saavutada oma eesmärgid:</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>💪 Fitness Treening</h3>
+                    <p>
+                        Personaalse treeningprogrammi loomine ja juhendamine. 
+                        Algajate kuni edasijõudnuteni.
+                    </p>
+                    <div class="price">€30-50 / tund</div>
+                    <button class="cta-button">Valida</button>
+                </div>
+
+                <div class="service-card">
+                    <h3>🧠 Isiklik Areng</h3>
+                    <p>
+                        Koolitused eneseteadlikkuse, motivatsiooni ja 
+                        eesmärkide saavutamise kohta.
+                    </p>
+                    <div class="price">€40-60 / tund</div>
+                    <button class="cta-button">Valida</button>
+                </div>
+
+                <div class="service-card">
+                    <h3>🎯 Spetsiaalsed Teenused</h3>
+                    <p>
+                        Erinevate vajadustega kohandatud teenused 
+                        ja juhendamine - küsige meilt!
+                    </p>
+                    <div class="price">Individuaalne hind</div>
+                    <button class="cta-button">Valida</button>
+                </div>
+
+                <div class="service-card">
+                    <h3>📦 Paketid & Pakked</h3>
+                    <p>
+                        Mitme sessiooni paketid soodustetud hindadega. 
+                        Paindlikud ajagraafikud.
+                    </p>
+                    <div class="price">€250+ (10 tunni pakett)</div>
+                    <button class="cta-button">Valida</button>
+                </div>
+
+                <div class="service-card">
+                    <h3>👥 Rühma Koolitused</h3>
+                    <p>
+                        Väikesed rühmad (2-4 inimest) soodustetud 
+                        hinnaga ja rohke tegevusega.
+                    </p>
+                    <div class="price">€20-35 / inimene / tund</div>
+                    <button class="cta-button">Valida</button>
+                </div>
+
+                <div class="service-card">
+                    <h3>🌟 Konsultatsioon</h3>
+                    <p>
+                        Tasuta konsultatsioon, et leida parim pakett 
+                        ja parim aeg Teile.
+                    </p>
+                    <div class="price">TASUTA</div>
+                    <button class="cta-button">Broneeri</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Miks valida Hugo Kukke?</h3>
+            <ul style="margin-top: 1rem; margin-left: 2rem; color: #555;">
+                <li>✅ Professionaalne ja kogenud juhendaja</li>
+                <li>✅ Personaliseeritud lähenemisviis igale kliendile</li>
+                <li>✅ Paindlikud ajagraafikud ja hinnad</li>
+                <li>✅ Rosaparks õhkkond ja soe vastuvõtt</li>
+                <li>✅ Garanteeritud tulemused ja juhendamine</li>
+            </ul>
+        </section>
+
+        <!-- Ruletti Laud -->
+        <section id="roulette">
+            <h2>🎰 Ruletti Laud - Proovi Oma Õnne!</h2>
+            <p>Lõbusaks ajaviitamiseks - keerutage ratast ja näete, mis number välja tuleb!</p>
+
+            <div style="display: flex; justify-content: center; margin: 2rem 0; flex-direction: column; align-items: center;">
+                <div style="position: relative; width: 350px; height: 350px;">
+                    <div class="pointer"></div>
+                    <div class="roulette-wheel" id="wheel">
+                        <div class="roulette-center">🎲</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <button id="spin-btn" class="cta-button" style="font-size: 1.2rem; padding: 1.2rem 2.5rem;">🎯 KEERUTAGE RATAST!</button>
+                </div>
+
+                <div id="result" style="margin-top: 2rem; font-size: 1.8rem; font-weight: bold; color: #ff1493; min-height: 50px; text-align: center;">
+                    <!-- Result will appear here -->
+                </div>
+
+                <div style="margin-top: 1.5rem; padding: 1.5rem; background: linear-gradient(135deg, #fff5f9 0%, #ffe0f0 100%); border-radius: 8px; width: 100%; max-width: 400px;">
+                    <h3 style="color: #ff1493; margin-bottom: 1rem; text-align: center;">📊 Statistika</h3>
+                    <p style="color: #555; margin: 0.5rem 0; text-align: center;">Keerutusi: <strong id="spin-count">0</strong></p>
+                    <p style="color: #555; margin: 0.5rem 0; text-align: center;">Viimane number: <strong id="last-number" style="color: #ff1493;">-</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gamblis Mäng -->
+        <section id="games">
+            <h2>🎲 Gamblis Mäng - Palu Õnne!</h2>
+            <p>Tegid oma ennustuse ja vaata, kas sa saad õigeks! Mängi ja võita virtuaalset "kuld"!</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                <!-- Dice Game -->
+                <div style="background: linear-gradient(135deg, #fff5f9 0%, #ffe0f0 100%); padding: 2rem; border-radius: 8px; text-align: center;">
+                    <h3 style="color: #ff1493; margin-bottom: 1.5rem;">🎲 Täringute Mäng</h3>
+                    
+                    <div style="margin: 2rem 0;">
+                        <p style="font-weight: bold; margin-bottom: 1rem; color: #555;">Valitud panus:</p>
+                        <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1rem;">
+                            <label style="cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="radio" name="dice-bet" value="even" checked> Paarisarv (2,4,6)
+                            </label>
+                            <label style="cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="radio" name="dice-bet" value="odd"> Paaritu (1,3,5)
+                            </label>
+                        </div>
+
+                        <div id="dice-display" style="font-size: 4rem; margin: 2rem 0; height: 100px; display: flex; align-items: center; justify-content: center;">
+                            🎲
+                        </div>
+
+                        <button id="dice-btn" class="cta-button" style="margin: 1rem 0; width: 100%;">Veereta Täringu!</button>
+
+                        <div id="dice-result" style="margin-top: 1rem; font-size: 1.2rem; min-height: 30px; font-weight: bold;"></div>
+                        
+                        <div id="dice-stats" style="margin-top: 1.5rem; padding: 1rem; background: white; border-radius: 5px;">
+                            <p style="color: #555; margin: 0.3rem 0;">Võitude: <strong id="dice-wins" style="color: #ff1493;">0</strong></p>
+                            <p style="color: #555; margin: 0.3rem 0;">Kaotusi: <strong id="dice-losses" style="color: #ff69b4;">0</strong></p>
+                            <p style="color: #555; margin: 0.3rem 0;">Kogu panus: <strong id="dice-total" style="color: #ff1493;">0€</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Game -->
+                <div style="background: linear-gradient(135deg, #fff5f9 0%, #ffe0f0 100%); padding: 2rem; border-radius: 8px; text-align: center;">
+                    <h3 style="color: #ff1493; margin-bottom: 1.5rem;">🃏 Kaardi Mäng</h3>
+                    
+                    <div style="margin: 2rem 0;">
+                        <p style="font-weight: bold; margin-bottom: 1rem; color: #555;">Arvata kaardi värvust:</p>
+                        <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1rem;">
+                            <label style="cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="radio" name="card-bet" value="red" checked> ❤️ Punane
+                            </label>
+                            <label style="cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="radio" name="card-bet" value="black"> ♠️ Must
+                            </label>
+                        </div>
+
+                        <div id="card-display" style="font-size: 5rem; margin: 2rem 0; height: 120px; display: flex; align-items: center; justify-content: center;">
+                            🃏
+                        </div>
+
+                        <button id="card-btn" class="cta-button" style="margin: 1rem 0; width: 100%;">Avalda Kaart!</button>
+
+                        <div id="card-result" style="margin-top: 1rem; font-size: 1.2rem; min-height: 30px; font-weight: bold;"></div>
+                        
+                        <div id="card-stats" style="margin-top: 1.5rem; padding: 1rem; background: white; border-radius: 5px;">
+                            <p style="color: #555; margin: 0.3rem 0;">Võitude: <strong id="card-wins" style="color: #ff1493;">0</strong></p>
+                            <p style="color: #555; margin: 0.3rem 0;">Kaotusi: <strong id="card-losses" style="color: #ff69b4;">0</strong></p>
+                            <p style="color: #555; margin: 0.3rem 0;">Kogu panus: <strong id="card-total" style="color: #ff1493;">0€</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%); border-radius: 8px; color: white; text-align: center;">
+                <h3 style="margin-bottom: 1rem;">💰 Virtuaalset Panusti</h3>
+                <p style="margin: 0.5rem 0;">Iga õige arvamine = +10€</p>
+                <p style="margin: 0.5rem 0;">Iga vale arvamine = -5€</p>
+                <p style="margin-top: 1rem; font-size: 1.5rem;"><strong>Kokku: <span id="total-balance">0</span>€</strong></p>
+                <button id="reset-btn" class="cta-button" style="margin-top: 1rem; background: white; color: #ff1493; border: none;">🔄 Taasta Mäng</button>
+            </div>
+        </section>
+
+        <!-- Kontakt -->
+        <section id="contact">
+            <h2>Võtke Meiega Ühendust</h2>
+            <p>Saatke meile sõnum ja broneige oma esimene sessioon täna!</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                <div>
+                    <h3>Saatke Sõnum</h3>
+                    <form class="contact-form">
+                        <label for="name">Nimi</label>
+                        <input type="text" id="name" name="name" required>
+
+                        <label for="email">E-posti aadress</label>
+                        <input type="email" id="email" name="email" required>
+
+                        <label for="phone">Telefoninumber</label>
+                        <input type="tel" id="phone" name="phone">
+
+                        <label for="message">Teade</label>
+                        <textarea id="message" name="message" required></textarea>
+
+                        <button type="submit" class="cta-button" style="margin-top: 1.5rem;">Saada Sõnum</button>
+                    </form>
+                </div>
+
+                <div>
+                    <h3>Kontaktandmed</h3>
+                    <div class="contact-info">
+                        <p><strong>Nimi:</strong> Hugo Kukke</p>
+                        <p><strong>Telefon:</strong> +372 123 4567</p>
+                        <p><strong>E-post:</strong> hugo@kukke.ee</p>
+                        <p><strong>Asukoht:</strong> Tallinn, Eesti</p>
+                        <p><strong>Tööaeg:</strong> E-R 08:00 - 20:00</p>
+                        <p><strong>Laupäev:</strong> 09:00 - 18:00</p>
+                        <p style="margin-top: 1.5rem; color: #ff1493;"><strong>💬 Tasuta konsultatsioon alati saadaval!</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Hugo Kukke - Privaat Koolitused. Kõik õigused reserveeritud.</p>
+        <p>Tehtud armastusega 🌸</p>
+    </footer>
+
+    <script>
+        // Roulette wheel variables
+        let isSpinning = false;
+        let spinCount = 0;
+
+        // Numbers for the roulette (0-36)
+        const numbers = Array.from({length: 37}, (_, i) => i);
+
+        // Smooth scroll navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // CTA button handling for services
+        document.querySelectorAll('.service-card .cta-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const sectionContact = document.getElementById('contact');
+                sectionContact.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Roulette spin function
+        document.getElementById('spin-btn').addEventListener('click', function() {
+            if (isSpinning) return;
+
+            isSpinning = true;
+            spinCount++;
+            const wheel = document.getElementById('wheel');
+            const resultDiv = document.getElementById('result');
+            const spinBtn = document.getElementById('spin-btn');
+
+            // Random number between 0-36
+            const randomNumber = Math.floor(Math.random() * 37);
+            
+            // Random rotation (multiple full rotations + specific angle)
+            const randomRotation = Math.random() * 360;
+            const totalRotation = (360 * 5) + randomRotation + (randomNumber * (360 / 37));
+
+            // Disable button during spin
+            spinBtn.disabled = true;
+            spinBtn.style.opacity = '0.5';
+
+            // Add spinning animation
+            wheel.style.transform = `rotate(${totalRotation}deg)`;
+            wheel.classList.add('spinning');
+
+            // Wait for animation to complete
+            setTimeout(() => {
+                wheel.classList.remove('spinning');
+                
+                // Show result
+                resultDiv.innerHTML = `🎉 <strong>Välja tuli number: ${randomNumber}!</strong> 🎉`;
+                
+                // Update stats
+                document.getElementById('spin-count').textContent = spinCount;
+                document.getElementById('last-number').textContent = randomNumber;
+
+                // Enable button again
+                spinBtn.disabled = false;
+                spinBtn.style.opacity = '1';
+                isSpinning = false;
+            }, 4000);
+        });
+
+        // Dice Game
+        let diceWins = 0;
+        let diceLosses = 0;
+        let diceBalance = 0;
+
+        document.getElementById('dice-btn').addEventListener('click', function() {
+            const bet = document.querySelector('input[name="dice-bet"]:checked').value;
+            const roll = Math.floor(Math.random() * 6) + 1;
+            const isEven = roll % 2 === 0;
+            const betIsEven = bet === 'even';
+            
+            const diceEmojis = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+            document.getElementById('dice-display').textContent = diceEmojis[roll];
+
+            const won = isEven === betIsEven;
+            
+            if (won) {
+                diceWins++;
+                diceBalance += 10;
+                document.getElementById('dice-result').innerHTML = `✅ <strong>Õigesti!</strong> Täringu number: ${roll} - Võitsid 10€!`;
+                document.getElementById('dice-result').style.color = '#28a745';
+            } else {
+                diceLosses++;
+                diceBalance -= 5;
+                document.getElementById('dice-result').innerHTML = `❌ <strong>Vale!</strong> Täringu number: ${roll} - Kaotasid 5€!`;
+                document.getElementById('dice-result').style.color = '#dc3545';
+            }
+
+            document.getElementById('dice-wins').textContent = diceWins;
+            document.getElementById('dice-losses').textContent = diceLosses;
+            document.getElementById('dice-total').textContent = (diceWins * 10 - diceLosses * 5) + '€';
+            updateBalance();
+        });
+
+        // Card Game
+        let cardWins = 0;
+        let cardLosses = 0;
+        let cardBalance = 0;
+
+        document.getElementById('card-btn').addEventListener('click', function() {
+            const bet = document.querySelector('input[name="card-bet"]:checked').value;
+            const cardTypes = ['❤️', '♦️', '♠️', '♣️'];
+            const colors = ['red', 'red', 'black', 'black'];
+            
+            const randomIndex = Math.floor(Math.random() * 4);
+            const card = cardTypes[randomIndex];
+            const color = colors[randomIndex];
+
+            document.getElementById('card-display').textContent = card;
+
+            const won = color === bet;
+
+            if (won) {
+                cardWins++;
+                cardBalance += 10;
+                document.getElementById('card-result').innerHTML = `✅ <strong>Õigesti!</strong> Kaart oli ${color === 'red' ? 'punane' : 'must'} - Võitsid 10€!`;
+                document.getElementById('card-result').style.color = '#28a745';
+            } else {
+                cardLosses++;
+                cardBalance -= 5;
+                document.getElementById('card-result').innerHTML = `❌ <strong>Vale!</strong> Kaart oli ${color === 'red' ? 'punane' : 'must'} - Kaotasid 5€!`;
+                document.getElementById('card-result').style.color = '#dc3545';
+            }
+
+            document.getElementById('card-wins').textContent = cardWins;
+            document.getElementById('card-losses').textContent = cardLosses;
+            document.getElementById('card-total').textContent = (cardWins * 10 - cardLosses * 5) + '€';
+            updateBalance();
+        });
+
+        // Update total balance
+        function updateBalance() {
+            const totalBalance = diceBalance + cardBalance;
+            document.getElementById('total-balance').textContent = totalBalance;
+        }
+
+        // Reset games
+        document.getElementById('reset-btn').addEventListener('click', function() {
+            diceWins = 0;
+            diceLosses = 0;
+            diceBalance = 0;
+            cardWins = 0;
+            cardLosses = 0;
+            cardBalance = 0;
+
+            document.getElementById('dice-wins').textContent = '0';
+            document.getElementById('dice-losses').textContent = '0';
+            document.getElementById('dice-total').textContent = '0€';
+            document.getElementById('dice-result').textContent = '';
+            document.getElementById('dice-display').textContent = '🎲';
+
+            document.getElementById('card-wins').textContent = '0';
+            document.getElementById('card-losses').textContent = '0';
+            document.getElementById('card-total').textContent = '0€';
+            document.getElementById('card-result').textContent = '';
+            document.getElementById('card-display').textContent = '🃏';
+
+            document.getElementById('total-balance').textContent = '0';
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Aitäh sõnumi saatmise eest! Hugo võtab teiega varsti ühendust. 🌸');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
